@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3776ab">
+<meta name="description" content="Capcane Python – 20 de exerciții pentru clasa a IX-a, cu rezolvări explicate. Autor: prof. Elena Drăgan.">
+<title>Capcane Python – clasa a IX-a</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#3776ab; --blue-dark:#2a5d88; --yellow:#ffd43b;
+  --bg:#f6f8fb; --card:#ffffff; --text:#1f2937; --muted:#5b6574; --border:#dfe5ee;
+  --code-bg:#1e293b; --code-text:#e2e8f0;
+  --ok:#1f9d55; --ok-bg:#e6f6ec; --bad:#c2410c; --bad-bg:#fdeee6;
+  --radius:14px;
+}
+[data-theme="dark"]{
+  --bg:#0f172a; --card:#1a2336; --text:#e5e9f0; --muted:#a3aec2; --border:#2c3a52;
+  --code-bg:#0b1220; --ok-bg:#12321f; --bad-bg:#3a1d10; --blue:#5b9bd5;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Nunito",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-size:17px}
+a{color:var(--blue)}
+.skip{position:absolute;left:-999px}.skip:focus{left:10px;top:10px;background:var(--card);padding:8px;z-index:10}
+header{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.bar{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:10px 18px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.15rem;color:#fff;text-decoration:none;margin-right:auto}
+nav a{color:#fff;text-decoration:none;font-weight:600;margin-left:14px;opacity:.9}
+nav a:hover{opacity:1;text-decoration:underline}
+#themeBtn{background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:1rem}
+main{max-width:960px;margin:0 auto;padding:24px 18px 60px}
+.hero{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;margin-bottom:24px}
+.hero h1{margin:0 0 6px;font-size:2rem}
+.hero h1 em{color:var(--blue);font-style:normal}
+.hero p{margin:.4rem 0;color:var(--muted)}
+.rule{background:var(--ok-bg);border-left:5px solid var(--yellow);padding:12px 16px;border-radius:10px;margin-top:14px;color:var(--text)}
+.progress{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.meter{flex:1;min-width:180px;height:12px;background:var(--border);border-radius:999px;overflow:hidden}
+.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--yellow));transition:width .4s}
+.small{font-size:.9rem;color:var(--muted)}
+button.link{background:none;border:0;color:var(--blue);cursor:pointer;font:inherit;text-decoration:underline;padding:0}
+h2.chapter{margin:36px 0 6px;font-size:1.5rem}
+.chapter-intro{color:var(--muted);margin:0 0 6px}
+.note{background:var(--card);border:1px dashed var(--border);border-radius:10px;padding:10px 14px;margin:10px 0 18px;font-size:.95rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.card h3{margin:0 0 8px;font-size:1.1rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tag{font-size:.8rem;font-weight:600;color:var(--muted)}
+pre{background:var(--code-bg);color:var(--code-text);padding:14px 16px;border-radius:10px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.92rem;line-height:1.5;margin:10px 0 14px}
+code{font-family:"JetBrains Mono",monospace;font-size:.92em}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;background:var(--bg);border:2px solid var(--border);border-radius:10px;padding:10px 12px;cursor:pointer;font:inherit;color:var(--text);transition:border-color .15s,transform .1s}
+.opt:hover:not(:disabled){border-color:var(--blue);transform:translateY(-1px)}
+.opt b{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:50%;background:var(--border);font-size:.9rem}
+.opt code{white-space:pre-wrap}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.fb{display:none;margin-top:14px;border-radius:10px;padding:12px 16px}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-bg);border-left:5px solid var(--ok)}
+.fb.bad{background:var(--bad-bg);border-left:5px solid var(--bad)}
+.fb p{margin:.35rem 0}
+.again{margin-top:8px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:var(--radius);overflow:hidden;border:1px solid var(--border)}
+th,td{padding:9px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;font-size:.95rem}
+th{background:var(--blue);color:#fff}
+section.box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px;margin-top:20px}
+footer{text-align:center;color:var(--muted);font-size:.9rem;padding:24px 16px;border-top:1px solid var(--border)}
+@media (max-width:600px){nav a{margin-left:8px}.hero h1{font-size:1.6rem}}
+@media print{header,#themeBtn,.progress,.opt:hover{display:none}.fb{display:block!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#continut">Sari la conținut</a>
+<header>
+  <div class="bar">
+    <a class="brand" href="#">🐍 Capcane Python</a>
+    <nav aria-label="Meniu">
+      <a href="#exercitii">Exerciții</a>
+      <a href="#sinteza">Fișă de sinteză</a>
+      <a href="#despre">Despre</a>
+    </nav>
+    <button id="themeBtn" aria-label="Schimbă tema">🌙</button>
+  </div>
+</header>
+
+<main id="continut">
+  <div class="hero">
+    <h1>🐍 Capcane <em>Python</em></h1>
+    <p>20 de exerciții pentru clasa a IX-a, fiecare construit în jurul unei capcane a limbajului Python.</p>
+    <p>Prof. Elena Drăgan · Informatică</p>
+    <div class="rule"><strong>Regula de aur:</strong> înainte să alegeți o variantă, scrieți pe foaie ce credeți că va afișa codul. Abia apoi alegeți, rulați codul în PyCharm și comparați. Dacă rezultatul vă surprinde, întrebați-vă de ce.</div>
+    <div class="progress" aria-live="polite">
+      <div class="meter" aria-hidden="true"><span id="bar"></span></div>
+      <span id="score" class="small"></span>
+      <button class="link small" id="resetBtn">Reia de la capăt</button>
+    </div>
+  </div>
+
+  <div id="exercitii"></div>
+
+  <section class="box" id="sinteza">
+    <h2>📋 Fișă de sinteză: capcanele</h2>
+    <p>Regula de reținut: înainte de test, recitiți tabelul. Fiecare rând este o capcană pe care acum o recunoașteți.</p>
+    <div style="overflow-x:auto"><table id="synth"><thead><tr><th>Ex.</th><th>Capcana</th><th>Ce rețineți</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="box" id="despre">
+    <h2>ℹ️ Despre resursă</h2>
+    <p><strong>Pentru cine:</strong> elevii de clasa a IX-a care învață Python, la clasă sau acasă.</p>
+    <p><strong>Cum se folosește:</strong> fiecare exercițiu are o singură capcană principală. Variantele greșite nu sunt alese la întâmplare: fiecare corespunde unei greșeli de gândire. Când alegeți o variantă greșită, aflați nu doar că ați greșit, ci și de ce.</p>
+    <p><strong>Conținuturi:</strong> operatori și expresii, structura de decizie, structuri repetitive, liste, liste de liste (matrice). Exercițiile sunt grupate pe capitole, în ordinea din programă.</p>
+    <p><strong>Ca să urmăriți ce se întâmplă în memorie</strong> (mai ales la capitolele 3 și 4), copiați codul în <a href="https://pythontutor.com/" target="_blank" rel="noopener">Python Tutor</a> sau porniți programul cu Debug în PyCharm și urmăriți panoul Variables.</p>
+    <p><strong>Pe pbinfo:</strong> exercițiile sunt publicate de autoare și pe <a href="https://www.pbinfo.ro/profil/ela_175" target="_blank" rel="noopener">pbinfo.ro</a>; numărul fiecăruia apare lângă titlu.</p>
+    <p><strong>Confidențialitate:</strong> site-ul nu colectează date. Răspunsurile date se păstrează doar în browserul vostru, ca să vă vedeți progresul.</p>
+    <p><strong>Toate răspunsurile</strong> au fost verificate prin rularea codului în Python 3.</p>
+  </section>
+</main>
+
+<footer>🐍 Capcane Python © 2026 | Autor: Prof. Elena Drăgan | <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ro" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a><br>Fonturi: Nunito și JetBrains Mono (Google Fonts, SIL OFL 1.1)</footer>
+
+<script>
+const CHAPTERS = [
+ {title:"Capitolul 1 – Expresii și decizie",
+  intro:"Primele exerciții recapitulează șirurile de caractere, tipurile de date și prioritatea operatorilor. Atenție: în Python, \"12\" și 12 nu sunt același lucru, iar + se comportă diferit pentru numere și pentru șiruri.",
+  note:""},
+ {title:"Capitolul 2 – Structuri repetitive",
+  intro:"În acest capitol vă jucați cu range, cu while și cu instrucțiunile continue, break și else. Urmăriți cu atenție ce valoare are variabila după ce bucla s-a terminat.",
+  note:"<strong>Observație.</strong> Python acceptă condiții care în C++ ar avea alt sens, de exemplu <code>0 &lt; y &lt; 4</code> sau <code>while x:</code>. Înainte să alegeți, gândiți-vă ce înseamnă fiecare."},
+ {title:"Capitolul 3 – Liste",
+  intro:"Aici apar capcanele cele mai frecvente cu liste: indicii negativi, felierea, diferența dintre append și += și ce înseamnă să modificați o listă „pe loc”.",
+  note:"<strong>Observație.</strong> Spre deosebire de indexare, felierea nu produce niciodată IndexError. Iar <code>x = ...</code> în <code>for x in L</code> nu modifică lista – doar <code>L[i] = ...</code> o modifică."},
+ {title:"Capitolul 4 – Matrice (liste de liste)",
+  intro:"O matrice Python este o listă de liste: fiecare linie ar trebui să fie o listă separată. Exercițiile de mai jos arată când două linii sunt, de fapt, aceeași listă și când o atribuire modifică sau nu matricea.",
+  note:"<strong>Observație.</strong> Dacă nu sunteți siguri câte liste există în memorie, rulați codul în Python Tutor și urmăriți săgețile."}
+];
+
+const EX = [
+// ---------- Capitolul 1
+{ch:0,pb:1791,q:"Ce se afișează în urma executării programului de mai jos, dacă se citește cuvântul <code>informatica</code>?",
+ code:`s = input()
+print(s[1:4] + s[-1])`,
+ o:["nfora","infoa","nfoa","eroare"],c:2,
+ fb:["Ați luat și poziția 4. La feliere, limita din dreapta rămâne pe dinafară.","Numărătoarea începe de la 0, deci s[1] este n, nu i.","","Felierea și indicii negativi sunt corecți, nu apare nicio eroare."],
+ ex:"Gândiți-vă la cuvânt ca la un șir de cutiuțe numerotate de la 0: i=0, n=1, f=2, o=3, r=4 ... Felierea <code>s[1:4]</code> ia cutiuțele 1, 2 și 3, adică <code>nfo</code>. Cutiuța 4 nu intră: limita din dreapta nu se ia niciodată. <code>s[-1]</code> este ultima literă, <code>a</code>. Rezultat: <code>nfoa</code>.",
+ trap:"Felierea s[a:b] nu include poziția b",keep:"Limitele felierii"},
+{ch:0,pb:1798,q:"Ce afișează secvența de mai jos?",
+ code:`a = "12"
+b = 12
+print(a == b)
+print(int(a) == b)`,
+ o:["True\nTrue","False\nTrue","False\nFalse","eroare\nTrue"],c:1,
+ fb:["\"12\" este un text, iar 12 este un număr: pentru Python nu sunt egale.","","După int(a), textul devine număr, deci a doua comparație dă True.","Python poate compara un text cu un număr; răspunsul este doar False."],
+ ex:"<code>\"12\"</code> este un text (are ghilimele), iar <code>12</code> este un număr. Pentru Python sunt lucruri diferite, așa că <code>a == b</code> dă <code>False</code>. După <code>int(a)</code>, textul devine număr și abia atunci cele două sunt egale.",
+ trap:"\"12\" și 12 nu sunt egale",keep:"Tipurile de date contează la comparație"},
+{ch:0,pb:1799,q:"Ce se afișează în urma executării secvenței de mai jos?",
+ code:`x = 15
+if x % 3 == 0:
+    print("A")
+elif x % 3 == 0 and x % 5 == 0:
+    print("B")
+else:
+    print("C")`,
+ o:["A","B","C","nu se afișează nimic"],c:0,
+ fb:["","La if ... elif ... else se execută doar prima ramură adevărată.","15 se împarte exact la 3, deci prima condiție este adevărată.","Prima condiție este adevărată, deci se afișează ceva."],
+ ex:"15 se împarte exact la 3, deci prima condiție e adevărată și se afișează <code>A</code>. Odată intrat pe o ramură, Python sare peste toate celelalte, chiar dacă și ele ar fi adevărate.",
+ trap:"După o ramură adevărată, elif nu se mai verifică",keep:"Ordinea ramurilor"},
+{ch:0,pb:1800,q:"Se citește de la tastatură textul <code>10,20,30</code> (fără spații). Ce se afișează?",
+ code:`linie = input()
+date = linie.split(",")
+x = date[0]
+y = date[-1]
+print(x + y)`,
+ o:["40","10 30","1030","eroare (TypeError)"],c:2,
+ fb:["split produce texte, iar + le lipește. Ca să adunați numere, scrieți int(x) + int(y).","+ între două texte nu pune spațiu între ele.","","Ambele sunt texte, deci + funcționează: le lipește."],
+ ex:"<code>split(\",\")</code> taie textul la virgule și obține lista <code>['10', '20', '30']</code>, adică trei texte, nu trei numere. Între două texte, <code>+</code> le lipește unul de altul: <code>'10' + '30'</code> dă <code>'1030'</code>.",
+ trap:"split produce șiruri, iar + le alipește",keep:"Conversia cu int"},
+{ch:0,pb:1887,q:"Ce se afișează în urma executării instrucțiunii de mai jos?",
+ code:`print(1 << 2 + 1, 5 >> 1 + 1)`,
+ o:["5 3","8 1","5 1","8 3"],c:1,
+ fb:["Ați făcut deplasarea înaintea adunării, la ambele expresii.","","La 1 << 2 + 1 ați făcut deplasarea întâi.","La 5 >> 1 + 1 ați făcut deplasarea întâi."],
+ ex:"Python face întâi adunarea, apoi deplasarea pe biți, la fel cum la matematică înmulțirea are prioritate față de adunare. Deci <code>1 &lt;&lt; 2 + 1</code> înseamnă <code>1 &lt;&lt; 3</code>, adică 8, iar <code>5 &gt;&gt; 1 + 1</code> înseamnă <code>5 &gt;&gt; 2</code>, adică 1. Când nu sunteți siguri, puneți paranteze.",
+ trap:"+ are prioritate față de << și >>",keep:"Prioritatea operatorilor"},
+// ---------- Capitolul 2
+{ch:1,pb:1889,q:"Ce se afișează în urma executării secvenței de mai jos?",
+ code:`t = "programare"
+s = ""
+for c in t:
+    if c not in s:
+        s = c + s
+print(s)`,
+ o:["eramargorp","progame","emagorp","emargorp"],c:2,
+ fb:["Ați uitat de if: literele care există deja în s se sar.","Ați pus literele la coadă; c + s le pune în față.","","Al doilea r trebuia sărit: există deja în s."],
+ ex:"Urmăriți <code>s</code> literă cu literă: p → rp → orp → gorp. Urmează un r, dar el există deja în <code>s</code>, deci se sare. Apoi agorp → magorp. Mai vin a și r, care se sar și ele, iar la final emagorp. Fiecare literă nouă se pune în față, pentru că scrie <code>c + s</code>, nu <code>s + c</code>.",
+ trap:"c + s adaugă în față",keep:"Construirea unui șir în buclă"},
+{ch:1,pb:1890,q:"Ce se afișează în urma executării secvenței de mai jos?",
+ code:`s = 0
+for i in range(10, 0, -3):
+    s = s + i
+print(i, s)`,
+ o:["1 22","-2 22","1 21","4 22"],c:0,
+ fb:["","Ați crezut că i mai face un pas, ca în C++. În Python, i nu primește niciodată o valoare care nu e în range.","range(10, 0, -3) include și 1: 10 + 7 + 4 + 1 = 22.","Ultima valoare din range este 1, nu 4."],
+ ex:"<code>range(10, 0, -3)</code> numără înapoi din 3 în 3: 10, 7, 4, 1. Următorul ar fi -2, dar ar trece de 0, așa că nu mai intră. Suma este 22. După buclă, <code>i</code> rămâne cu ultima valoare primită, adică 1.",
+ trap:"Variabila din for păstrează ultima valoare din range",keep:"range cu pas negativ"},
+{ch:1,pb:1892,q:"Ce se afișează în urma executării secvenței de mai jos?",
+ code:`x = 5
+k = 0
+while x:
+    y = x
+    while 0 < y < 4:
+        k = k + y
+        y = y - 2
+    x = x - 1
+print(k)`,
+ o:["13","secvența nu se termină (ciclează la infinit)","7","eroare de sintaxă"],c:2,
+ fb:["Ați citit condiția ca y <= 4 și ați inclus și cazul x = 4.","Ați gândit ca în C++, unde (0 < y) < 4 este mereu adevărat. În Python, 0 < y < 4 înseamnă 0 < y and y < 4.","","Python acceptă comparații înlănțuite și condiții precum while x:."],
+ ex:"Două lucruri noi. <code>while x:</code> înseamnă „cât timp x nu este 0”. Iar <code>0 &lt; y &lt; 4</code> înseamnă exact ce scrie la matematică: y este între 0 și 4. Pentru x = 5 și 4 nu se adună nimic. Pentru 3 se adună 3 și 1, pentru 2 se adună 2, pentru 1 se adună 1. Total: 7.",
+ trap:"0 < y < 4 este o comparație înlănțuită; while x testează x ≠ 0",keep:"Condiții scrise în stil Python"},
+{ch:1,pb:1893,q:"Ce se afișează în urma executării secvenței de mai jos?",
+ code:`i = 0
+s = 0
+while i < 10:
+    i = i + 1
+    if i % 3 == 0:
+        continue
+    s = s + i
+print(s)`,
+ o:["55","27","18","37"],c:3,
+ fb:["Ați ignorat continue: numerele 3, 6 și 9 nu se adună.","i ajunge până la 10, pentru că crește înainte de adunare.","18 este suma numerelor sărite (3 + 6 + 9), nu a celor adunate.",""],
+ ex:"<code>i</code> crește înainte de orice altceva, deci ia valorile 1, 2, ..., 10. Când i este 3, 6 sau 9, <code>continue</code> sare direct la pasul următor și adunarea nu se mai face. Se adună 1 + 2 + 4 + 5 + 7 + 8 + 10 = 37.",
+ trap:"continue sare peste restul pasului",keep:"Momentul actualizării contorului"},
+{ch:1,pb:1894,q:"Ce se afișează în urma executării secvenței de mai jos?",
+ code:`for d in range(2, 10):
+    if 91 % d == 0:
+        print(d)
+        break
+else:
+    print("prim")`,
+ o:["prim","7","7 13","13"],c:1,
+ fb:["91 pare prim, dar 91 = 7 · 13.","","break oprește bucla după primul divizor găsit.","Bucla merge crescător, deci îl găsește întâi pe 7."],
+ ex:"91 pare număr prim, dar 91 = 7 · 13. Bucla îl găsește pe 7, îl afișează și <code>break</code> oprește totul. <code>else</code>-ul de după <code>for</code> se execută doar dacă bucla a mers până la capăt fără <code>break</code>, deci aici nu se execută.",
+ trap:"else după for se execută doar fără break",keep:"Structura for … else"},
+// ---------- Capitolul 3
+{ch:2,pb:1895,topic:"parcurgere",q:"Ce se afișează în urma executării secvenței de mai jos?",
+ code:`L = [1, 2, 3, 4]
+for x in L:
+    x = x * 10
+for i in range(len(L)):
+    if i % 2 == 0:
+        L[i] = L[i] + 1
+print(L)`,
+ o:["[11, 20, 31, 40]","[2, 2, 4, 4]","[1, 3, 3, 5]","eroare"],c:1,
+ fb:["Prima buclă nu modifică lista: x este doar o „fotocopie” a fiecărui element.","","Pozițiile se numără de la 0, deci se modifică pozițiile 0 și 2.","Codul este corect, nu apare nicio eroare."],
+ ex:"În <code>for x in L</code>, x este ca o fotocopie a fiecărui element. Puteți scrie pe fotocopie cât vreți, originalul din listă nu se schimbă. A doua buclă lucrează direct pe listă, prin <code>L[i]</code>, și mărește cu 1 elementele de pe pozițiile 0 și 2.",
+ trap:"x = ... în for x in L nu modifică lista",keep:"Modificarea prin index"},
+{ch:2,pb:1896,topic:"verificarea unor proprietăți",q:"Ce se afișează în urma executării secvenței de mai jos?",
+ code:`L = [2, 4, 4, 2]
+ok = True
+for i in range(len(L) // 2):
+    if L[i] != L[-i - 1]:
+        ok = False
+print(ok, L == L[::-1], L == sorted(L))`,
+ o:["True True True","eroare","False True False","True True False"],c:3,
+ fb:["Lista este palindrom, dar nu este ordonată: sorted(L) este [2, 2, 4, 4].","Listele se pot compara cu ==, nu apare nicio eroare.","L[-i - 1] este elementul simetric lui L[i]; perechile sunt egale.",""],
+ ex:"<code>L[-1]</code> este ultimul element, <code>L[-2]</code> penultimul. Bucla compară primul cu ultimul și al doilea cu penultimul. Sunt egale, deci ok rămâne True. <code>L[::-1]</code> este lista citită de la coadă – aceeași listă, deci e palindrom. <code>sorted(L)</code> este [2, 2, 4, 4], diferită de L, deci lista nu e ordonată.",
+ trap:"L[-i - 1] și L[::-1]",keep:"Indici negativi, liste inversate"},
+{ch:2,pb:1801,topic:"sortare",q:"Ce valori afișează secvența de mai jos, în ordinea din enunț?",
+ code:`L = [3, 7, 1, 9, 4]
+L.sort()
+print(L[0], L[-1])`,
+ o:["3 4","1 9","1 4","9 1"],c:1,
+ fb:["sort() modifică lista, deci L[0] devine cel mai mic element.","","După sort() lista nu mai arată ca la început: ultimul element este 9.","Sortarea este crescătoare."],
+ ex:"<code>L.sort()</code> ordonează chiar lista L, care devine [1, 3, 4, 7, 9]. <code>L[0]</code> este primul element, cel mai mic, iar <code>L[-1]</code> este ultimul, cel mai mare.",
+ trap:"L[-1] este ultimul element după sortare",keep:"sort modifică lista"},
+{ch:2,pb:1884,topic:"vector de frecvență",q:"Ce se afișează dacă se citește numărul <code>20262026</code>?",
+ code:`n = int(input())
+f = [0] * 10
+while n > 0:
+    f[n % 10] = f[n % 10] + 1
+    n = n // 10
+for i in range(9, -1, -1):
+    print(str(i) * f[i], end="")`,
+ o:["66222200","00222266","6220","62026202"],c:0,
+ fb:["","Bucla merge de la 9 la 0, deci cifrele ies în ordine descrescătoare.","'2' * 4 repetă cifra de 4 ori, nu o singură dată.","Cifrele se afișează grupate, nu în ordinea din număr."],
+ ex:"În 20262026, cifra 2 apare de 4 ori, iar 0 și 6 de câte 2 ori. <code>str(i) * f[i]</code> scrie cifra de atâtea ori cât apare: <code>'2' * 4</code> dă '2222'. Bucla merge de la 9 la 0, deci cifrele ies în ordine descrescătoare: 66, apoi 2222, apoi 00.",
+ trap:"str(i) * k repetă un șir",keep:"Afișarea unui vector de frecvență"},
+{ch:2,pb:1891,topic:"ștergeri de elemente",q:"Ce se afișează în urma executării secvenței de mai jos?",
+ code:`L = [3, 1, 2]
+k = 0
+while L:
+    x = L.pop()
+    while x:
+        k = k * 10 + x
+        x = x - 1
+print(k)`,
+ o:["213","321121","211321","eroare"],c:2,
+ fb:["Bucla interioară adaugă mai multe cifre pentru fiecare x, nu doar una.","pop() scoate ultimul element. Pentru primul element ar trebui scris pop(0).","","while L și while x sunt corecte în Python."],
+ ex:"<code>while L:</code> merge cât timp lista mai are elemente. <code>pop()</code> scoate ultimul element, ca atunci când luați farfuria de deasupra dintr-un teanc. Ordinea este deci 2, 1, 3. Pentru fiecare x, bucla interioară lipește la k cifrele x, x-1, ..., 1: întâi 21, apoi 211, apoi 211321.",
+ trap:"pop() scoate ultimul element; while L testează lista vidă",keep:"Metoda pop"},
+{ch:2,pb:1897,topic:"secvențe",q:"Ce se afișează în urma executării secvenței de mai jos?",
+ code:`L = [2, 5, 1, 1, 9, 8]
+k = 0
+for i in range(len(L)):
+    if sum(L[i:i + 3]) >= 10:
+        k = k + 1
+print(k)`,
+ o:["2","3","6","eroare (IndexError)"],c:1,
+ fb:["Ați uitat secvența scurtă [9, 8], cu suma 17.","","Doar trei dintre sume sunt cel puțin 10.","Felierea nu produce niciodată IndexError, chiar dacă depășește lista."],
+ ex:"Când felierea trece de capătul listei, Python nu se supără: vă dă doar elementele care există. Sumele sunt 8, 7, 11, 18, 17 (doar [9, 8]) și 8 (doar [8]). Trei dintre ele sunt cel puțin 10.",
+ trap:"Felierea nu produce eroare, chiar dacă depășește lista",keep:"Secvențe la capătul listei"},
+{ch:2,pb:1898,topic:"căutare binară",q:"Ce se afișează în urma executării secvenței de mai jos?",
+ code:`L = [3, 7, 12, 18, 25, 31]
+x = 2
+st, dr = 0, len(L) - 1
+while st <= dr:
+    m = (st + dr) // 2
+    if L[m] < x:
+        st = m + 1
+    else:
+        dr = m - 1
+print(st, dr, L[dr])`,
+ o:["0 -1 eroare (IndexError)","0 0 3","1 0 3","0 -1 31"],c:3,
+ fb:["În Python, L[-1] nu este o eroare: înseamnă ultimul element.","Urmăriți pas cu pas: dr ajunge la -1, nu la 0.","st rămâne 0, pentru că niciun element nu este mai mic decât 2.",""],
+ ex:"Căutăm 2, care e mai mic decât toate elementele, așa că dr tot scade până ajunge la -1. Pentru Python, -1 nu e o greșeală: <code>L[-1]</code> înseamnă ultimul element, adică 31. În Python, indicii negativi sunt perfect valizi – și uneori vă întind o capcană.",
+ trap:"L[-1] nu produce eroare",keep:"Efecte neașteptate ale indicilor negativi"},
+{ch:2,pb:1899,topic:"interclasare",q:"Ce se afișează în urma executării secvenței de mai jos?",
+ code:`A = [1, 4, 9]
+B = [2, 3]
+C = []
+i = j = 0
+while i < len(A) and j < len(B):
+    if A[i] < B[j]:
+        C.append(A[i])
+        i = i + 1
+    else:
+        C.append(B[j])
+        j = j + 1
+C.append(A[i:])
+C.append(B[j:])
+print(len(C), C[-2])`,
+ o:["5 4","4 [4, 9]","5 [4, 9]","eroare"],c:2,
+ fb:["Ați confundat append cu +=, care adaugă elementele unul câte unul.","Și lista vidă [] se adaugă ca element.","","Codul este corect, nu apare nicio eroare."],
+ ex:"<code>append</code> pune în listă exact ce primește, într-o singură bucată. <code>C.append([4, 9])</code> nu adaugă 4 și 9 separat, ci o listă întreagă, ca pe o cutie în altă cutie. La final C este [1, 2, 3, [4, 9], []]: 5 elemente, iar penultimul este [4, 9].",
+ trap:"append adaugă o listă ca un singur element",keep:"Diferența append / +="},
+// ---------- Capitolul 4
+{ch:3,pb:1885,topic:"generarea matricelor",q:"Ce se afișează în urma executării secvenței de mai jos?",
+ code:`M = [[0] * 3] * 3
+M[0][0] = 5
+print(M[1][0], M[2][0])`,
+ o:["0 0","eroare","5 0","5 5"],c:3,
+ fb:["Toate cele trei linii sunt, de fapt, aceeași listă.","Codul este corect, nu apare nicio eroare.","Liniile nu sunt independente: sunt aceeași listă pusă de trei ori.",""],
+ ex:"<code>[[0] * 3] * 3</code> nu face trei linii diferite, ci pune de trei ori aceeași linie în matrice. E ca și cum ați avea un singur caiet cu trei etichete pe el: orice scrieți pe „linia 0” apare și pe „linia 1”, și pe „linia 2”. Ca liniile să fie independente, matricea se construiește cu un for și append.",
+ trap:"[[0] * 3] * 3 repetă aceeași linie",keep:"Crearea corectă a unei matrice"},
+{ch:3,pb:1900,topic:"parcurgerea matricelor oarecare",q:"Ce se afișează în urma executării secvenței de mai jos?",
+ code:`M = [[1, 2, 3], [4, 5, 6]]
+for r in M:
+    r[0] = r[0] * 10
+for r in M:
+    r = [0, 0, 0]
+s = 0
+for r in M:
+    s = s + sum(r)
+print(s)`,
+ o:["21","66","eroare","0"],c:1,
+ fb:["Prima buclă modifică matricea, prin r[0].","","Codul este corect, nu apare nicio eroare.","r = [0, 0, 0] nu modifică matricea, doar îi dă lui r o listă nouă."],
+ ex:"În <code>for r in M</code>, r este chiar linia din matrice, nu o copie. Așa că <code>r[0] = r[0] * 10</code> schimbă primul element din fiecare linie: matricea devine [[10, 2, 3], [40, 5, 6]]. În a doua buclă, <code>r = [0, 0, 0]</code> doar îi dă lui r o listă nouă, iar matricea rămâne neatinsă. Suma: 66. Comparați cu Ex. 11: acolo x era un număr, aici r este o listă – și asta face toată diferența.",
+ trap:"r[0] = ... modifică linia, r = ... nu",keep:"Modificarea liniilor unei matrice"}
+];
+
+const LETTERS = ["a","b","c","d"];
+const KEY = "capcane-python-v1";
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) { state = {}; }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} }
+
+function el(tag, cls, html){ const e=document.createElement(tag); if(cls) e.className=cls; if(html!==undefined) e.innerHTML=html; return e; }
+
+function render(){
+  const root = document.getElementById("exercitii");
+  root.innerHTML = "";
+  let current = -1;
+  EX.forEach((x, i) => {
+    if (x.ch !== current) {
+      current = x.ch;
+      const C = CHAPTERS[current];
+      root.appendChild(el("h2","chapter",C.title));
+      root.appendChild(el("p","chapter-intro",C.intro.replace(/</g,"&lt;")));
+      if (C.note) root.appendChild(el("div","note",C.note));
+    }
+    const card = el("article","card"); card.id = "ex"+(i+1);
+    const h = el("h3",null,`<span>Exercițiul ${i+1}${x.topic ? " – "+x.topic : ""}</span><span class="tag">pbinfo #${x.pb}</span>`);
+    card.appendChild(h);
+    card.appendChild(el("p",null,x.q));
+    const pre = document.createElement("pre"); pre.textContent = x.code; card.appendChild(pre);
+    const opts = el("div","opts");
+    const fb = el("div","fb");
+    x.o.forEach((t, k) => {
+      const b = el("button","opt"); b.type="button";
+      const code = document.createElement("code"); code.textContent = t.replace(/\n/g," / ");
+      b.appendChild(el("b",null,LETTERS[k])); b.appendChild(code);
+      b.addEventListener("click", () => { state[i] = k; save(); showAnswer(card, i); updateScore(); });
+      opts.appendChild(b);
+    });
+    card.appendChild(opts); card.appendChild(fb);
+    root.appendChild(card);
+    if (state[i] !== undefined) showAnswer(card, i);
+  });
+}
+
+function showAnswer(card, i){
+  const x = EX[i], k = state[i];
+  const btns = card.querySelectorAll(".opt");
+  btns.forEach((b, j) => { b.disabled = true; b.classList.toggle("right", j===x.c); b.classList.toggle("wrong", j===k && k!==x.c); });
+  const fb = card.querySelector(".fb");
+  const ok = k === x.c;
+  fb.className = "fb show " + (ok ? "ok" : "bad");
+  let html = ok ? `<p><strong>🎉 Corect!</strong> Răspunsul este ${LETTERS[x.c]}).</p>`
+               : `<p><strong>🪤 Ați căzut în capcană.</strong> Ați ales ${LETTERS[k]}), răspunsul corect este ${LETTERS[x.c]}).</p><p><em>De ce ați greșit:</em> ${esc(x.fb[k])}</p>`;
+  html += `<p><em>Explicația:</em> ${x.ex}</p>`;
+  fb.innerHTML = html;
+  const again = el("button","link small again","Încearcă din nou");
+  again.addEventListener("click", () => { delete state[i]; save(); render(); updateScore(); document.getElementById("ex"+(i+1)).scrollIntoView({block:"center"}); });
+  fb.appendChild(again);
+}
+
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+function updateScore(){
+  const done = Object.keys(state).length;
+  const good = Object.keys(state).filter(i => state[i] === EX[i].c).length;
+  document.getElementById("score").textContent = `Rezolvate: ${done} din ${EX.length} · Corecte: ${good}`;
+  document.getElementById("bar").style.width = (done/EX.length*100)+"%";
+}
+
+function renderSynth(){
+  const tb = document.querySelector("#synth tbody");
+  EX.forEach((x, i) => {
+    const tr = document.createElement("tr");
+    [String(i+1), x.trap, x.keep].forEach(t => { const td=document.createElement("td"); td.textContent=t; tr.appendChild(td); });
+    tb.appendChild(tr);
+  });
+}
+
+document.getElementById("resetBtn").addEventListener("click", () => { state = {}; save(); render(); updateScore(); });
+
+const themeBtn = document.getElementById("themeBtn");
+function setTheme(t){ document.documentElement.dataset.theme = t; themeBtn.textContent = t==="dark" ? "☀️" : "🌙"; try{localStorage.setItem(KEY+"-theme",t);}catch(e){} }
+let saved = null; try { saved = localStorage.getItem(KEY+"-theme"); } catch(e) {}
+setTheme(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+themeBtn.addEventListener("click", () => setTheme(document.documentElement.dataset.theme==="dark" ? "light" : "dark"));
+
+render(); renderSynth(); updateScore();
+</script>
+</body>
+</html>
