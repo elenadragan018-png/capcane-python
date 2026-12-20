@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#3776ab">
-<meta name="description" content="Capcane Python – 20 de exerciții pentru clasa a IX-a, cu rezolvări explicate. Autor: prof. Elena Drăgan.">
+<meta name="description" content="Capcane Python – 16 exerciții pentru clasa a IX-a, cu rezolvări explicate. Autor: prof. Elena Drăgan.">
 <title>Capcane Python – clasa a IX-a</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -82,6 +82,7 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding:24px 16px;bo
     <nav aria-label="Meniu">
       <a href="#exercitii">Exerciții</a>
       <a href="#sinteza">Fișă de sinteză</a>
+      <a href="#profesor">Pentru profesor</a>
       <a href="#despre">Despre</a>
     </nav>
     <button id="themeBtn" aria-label="Schimbă tema">🌙</button>
@@ -91,7 +92,7 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding:24px 16px;bo
 <main id="continut">
   <div class="hero">
     <h1>🐍 Capcane <em>Python</em></h1>
-    <p>20 de exerciții pentru clasa a IX-a, fiecare construit în jurul unei capcane a limbajului Python.</p>
+    <p>16 exerciții pentru clasa a IX-a, fiecare construit în jurul unei capcane a limbajului Python.</p>
     <p>Prof. Elena Drăgan · Informatică</p>
     <div class="rule"><strong>Regula de aur:</strong> înainte să alegeți o variantă, scrieți pe foaie ce credeți că va afișa codul. Abia apoi alegeți, rulați codul în PyCharm și comparați. Dacă rezultatul vă surprinde, întrebați-vă de ce.</div>
     <div class="progress" aria-live="polite">
@@ -103,6 +104,17 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding:24px 16px;bo
 
   <div id="exercitii"></div>
 
+  <section class="box" id="profesor">
+    <h2>👩‍🏫 Pentru profesor: tratare diferențiată</h2>
+    <p>Exercițiile sunt aceleași pentru toți elevii. Diferențierea se face prin sarcinile de mai jos: <strong>sarcinile de sprijin</strong> ajută elevii care se blochează, iar <strong>sarcinile de extindere</strong> sunt pentru cei care termină mai repede.</p>
+    <div style="overflow-x:auto"><table><thead><tr><th>Capitol</th><th>Sarcini de sprijin</th><th>Sarcini de extindere</th></tr></thead><tbody>
+      <tr><td>1 – Expresii și decizie</td><td>Rulați în Python Console fiecare bucată de cod separat: <code>s[1:4]</code>, <code>s[-1]</code>, <code>type("12")</code>, <code>type(12)</code>. La Ex. 5, calculați întâi adunarea pe foaie și abia apoi deplasarea.</td><td>Modificați Ex. 1 astfel încât să afișeze primele trei și ultimele două litere ale cuvântului. Modificați Ex. 4 astfel încât să afișeze suma celor trei numere citite.</td></tr>
+      <tr><td>2 – Structuri repetitive</td><td>Completați un tabel cu valorile variabilelor la fiecare pas (Ex. 7, 8, 9). Porniți programul cu Debug în PyCharm și urmăriți variabilele cu F8.</td><td>Rescrieți condiția <code>0 &lt; y &lt; 4</code> din Ex. 8 fără comparație înlănțuită. Modificați Ex. 10 astfel încât să afișeze toți divizorii lui 91 din intervalul 2…90.</td></tr>
+      <tr><td>3 – Liste</td><td>Scrieți sub fiecare element al listei indicele pozitiv și pe cel negativ. Rulați Ex. 11 și 15 în Python Tutor și urmăriți cum se schimbă lista.</td><td>Rescrieți prima buclă din Ex. 11 astfel încât să modifice lista. Modificați Ex. 15 astfel încât elementele să fie scoase de la începutul listei și preziceți noul rezultat.</td></tr>
+    </tbody></table></div>
+    <p><strong>Pentru elevii care termină toate sarcinile:</strong> inventați propriul exercițiu-capcană, cu patru variante de răspuns, în care fiecare variantă greșită corespunde unei greșeli de gândire. Schimbați exercițiile între voi și rezolvați-le.</p>
+  </section>
+
   <section class="box" id="sinteza">
     <h2>📋 Fișă de sinteză: capcanele</h2>
     <p>Regula de reținut: înainte de test, recitiți tabelul. Fiecare rând este o capcană pe care acum o recunoașteți.</p>
@@ -113,8 +125,8 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding:24px 16px;bo
     <h2>ℹ️ Despre resursă</h2>
     <p><strong>Pentru cine:</strong> elevii de clasa a IX-a care învață Python, la clasă sau acasă.</p>
     <p><strong>Cum se folosește:</strong> fiecare exercițiu are o singură capcană principală. Variantele greșite nu sunt alese la întâmplare: fiecare corespunde unei greșeli de gândire. Când alegeți o variantă greșită, aflați nu doar că ați greșit, ci și de ce.</p>
-    <p><strong>Conținuturi:</strong> operatori și expresii, structura de decizie, structuri repetitive, liste, liste de liste (matrice). Exercițiile sunt grupate pe capitole, în ordinea din programă.</p>
-    <p><strong>Ca să urmăriți ce se întâmplă în memorie</strong> (mai ales la capitolele 3 și 4), copiați codul în <a href="https://pythontutor.com/" target="_blank" rel="noopener">Python Tutor</a> sau porniți programul cu Debug în PyCharm și urmăriți panoul Variables.</p>
+    <p><strong>Conținuturi:</strong> operatori și expresii, structura de decizie, structuri repetitive, liste. Exercițiile sunt grupate pe capitole, în ordinea din programă.</p>
+    <p><strong>Ca să urmăriți ce se întâmplă în memorie</strong> (mai ales la capitolul 3), copiați codul în <a href="https://pythontutor.com/" target="_blank" rel="noopener">Python Tutor</a> sau porniți programul cu Debug în PyCharm și urmăriți panoul Variables.</p>
     <p><strong>Pe pbinfo:</strong> exercițiile sunt publicate de autoare și pe <a href="https://www.pbinfo.ro/profil/ela_175" target="_blank" rel="noopener">pbinfo.ro</a>; numărul fiecăruia apare lângă titlu.</p>
     <p><strong>Confidențialitate:</strong> site-ul nu colectează date. Răspunsurile date se păstrează doar în browserul vostru, ca să vă vedeți progresul.</p>
     <p><strong>Toate răspunsurile</strong> au fost verificate prin rularea codului în Python 3.</p>
@@ -132,11 +144,8 @@ const CHAPTERS = [
   intro:"În acest capitol vă jucați cu range, cu while și cu instrucțiunile continue, break și else. Urmăriți cu atenție ce valoare are variabila după ce bucla s-a terminat.",
   note:"<strong>Observație.</strong> Python acceptă condiții care în C++ ar avea alt sens, de exemplu <code>0 &lt; y &lt; 4</code> sau <code>while x:</code>. Înainte să alegeți, gândiți-vă ce înseamnă fiecare."},
  {title:"Capitolul 3 – Liste",
-  intro:"Aici apar capcanele cele mai frecvente cu liste: indicii negativi, felierea, diferența dintre append și += și ce înseamnă să modificați o listă „pe loc”.",
-  note:"<strong>Observație.</strong> Spre deosebire de indexare, felierea nu produce niciodată IndexError. Iar <code>x = ...</code> în <code>for x in L</code> nu modifică lista – doar <code>L[i] = ...</code> o modifică."},
- {title:"Capitolul 4 – Matrice (liste de liste)",
-  intro:"O matrice Python este o listă de liste: fiecare linie ar trebui să fie o listă separată. Exercițiile de mai jos arată când două linii sunt, de fapt, aceeași listă și când o atribuire modifică sau nu matricea.",
-  note:"<strong>Observație.</strong> Dacă nu sunteți siguri câte liste există în memorie, rulați codul în Python Tutor și urmăriți săgețile."}
+  intro:"Aici apar capcanele cele mai frecvente cu liste: indicii negativi, felierea, metodele pop și sort și ce înseamnă să modificați o listă „pe loc”.",
+  note:"<strong>Observație.</strong> Spre deosebire de indexare, felierea nu produce niciodată IndexError. Iar <code>x = ...</code> în <code>for x in L</code> nu modifică lista – doar <code>L[i] = ...</code> o modifică."}
 ];
 
 const EX = [
@@ -311,64 +320,7 @@ print(k)`,
  o:["2","3","6","eroare (IndexError)"],c:1,
  fb:["Ați uitat secvența scurtă [9, 8], cu suma 17.","","Doar trei dintre sume sunt cel puțin 10.","Felierea nu produce niciodată IndexError, chiar dacă depășește lista."],
  ex:"Când felierea trece de capătul listei, Python nu se supără: vă dă doar elementele care există. Sumele sunt 8, 7, 11, 18, 17 (doar [9, 8]) și 8 (doar [8]). Trei dintre ele sunt cel puțin 10.",
- trap:"Felierea nu produce eroare, chiar dacă depășește lista",keep:"Secvențe la capătul listei"},
-{ch:2,pb:1898,topic:"căutare binară",q:"Ce se afișează în urma executării secvenței de mai jos?",
- code:`L = [3, 7, 12, 18, 25, 31]
-x = 2
-st, dr = 0, len(L) - 1
-while st <= dr:
-    m = (st + dr) // 2
-    if L[m] < x:
-        st = m + 1
-    else:
-        dr = m - 1
-print(st, dr, L[dr])`,
- o:["0 -1 eroare (IndexError)","0 0 3","1 0 3","0 -1 31"],c:3,
- fb:["În Python, L[-1] nu este o eroare: înseamnă ultimul element.","Urmăriți pas cu pas: dr ajunge la -1, nu la 0.","st rămâne 0, pentru că niciun element nu este mai mic decât 2.",""],
- ex:"Căutăm 2, care e mai mic decât toate elementele, așa că dr tot scade până ajunge la -1. Pentru Python, -1 nu e o greșeală: <code>L[-1]</code> înseamnă ultimul element, adică 31. În Python, indicii negativi sunt perfect valizi – și uneori vă întind o capcană.",
- trap:"L[-1] nu produce eroare",keep:"Efecte neașteptate ale indicilor negativi"},
-{ch:2,pb:1899,topic:"interclasare",q:"Ce se afișează în urma executării secvenței de mai jos?",
- code:`A = [1, 4, 9]
-B = [2, 3]
-C = []
-i = j = 0
-while i < len(A) and j < len(B):
-    if A[i] < B[j]:
-        C.append(A[i])
-        i = i + 1
-    else:
-        C.append(B[j])
-        j = j + 1
-C.append(A[i:])
-C.append(B[j:])
-print(len(C), C[-2])`,
- o:["5 4","4 [4, 9]","5 [4, 9]","eroare"],c:2,
- fb:["Ați confundat append cu +=, care adaugă elementele unul câte unul.","Și lista vidă [] se adaugă ca element.","","Codul este corect, nu apare nicio eroare."],
- ex:"<code>append</code> pune în listă exact ce primește, într-o singură bucată. <code>C.append([4, 9])</code> nu adaugă 4 și 9 separat, ci o listă întreagă, ca pe o cutie în altă cutie. La final C este [1, 2, 3, [4, 9], []]: 5 elemente, iar penultimul este [4, 9].",
- trap:"append adaugă o listă ca un singur element",keep:"Diferența append / +="},
-// ---------- Capitolul 4
-{ch:3,pb:1885,topic:"generarea matricelor",q:"Ce se afișează în urma executării secvenței de mai jos?",
- code:`M = [[0] * 3] * 3
-M[0][0] = 5
-print(M[1][0], M[2][0])`,
- o:["0 0","eroare","5 0","5 5"],c:3,
- fb:["Toate cele trei linii sunt, de fapt, aceeași listă.","Codul este corect, nu apare nicio eroare.","Liniile nu sunt independente: sunt aceeași listă pusă de trei ori.",""],
- ex:"<code>[[0] * 3] * 3</code> nu face trei linii diferite, ci pune de trei ori aceeași linie în matrice. E ca și cum ați avea un singur caiet cu trei etichete pe el: orice scrieți pe „linia 0” apare și pe „linia 1”, și pe „linia 2”. Ca liniile să fie independente, matricea se construiește cu un for și append.",
- trap:"[[0] * 3] * 3 repetă aceeași linie",keep:"Crearea corectă a unei matrice"},
-{ch:3,pb:1900,topic:"parcurgerea matricelor oarecare",q:"Ce se afișează în urma executării secvenței de mai jos?",
- code:`M = [[1, 2, 3], [4, 5, 6]]
-for r in M:
-    r[0] = r[0] * 10
-for r in M:
-    r = [0, 0, 0]
-s = 0
-for r in M:
-    s = s + sum(r)
-print(s)`,
- o:["21","66","eroare","0"],c:1,
- fb:["Prima buclă modifică matricea, prin r[0].","","Codul este corect, nu apare nicio eroare.","r = [0, 0, 0] nu modifică matricea, doar îi dă lui r o listă nouă."],
- ex:"În <code>for r in M</code>, r este chiar linia din matrice, nu o copie. Așa că <code>r[0] = r[0] * 10</code> schimbă primul element din fiecare linie: matricea devine [[10, 2, 3], [40, 5, 6]]. În a doua buclă, <code>r = [0, 0, 0]</code> doar îi dă lui r o listă nouă, iar matricea rămâne neatinsă. Suma: 66. Comparați cu Ex. 11: acolo x era un număr, aici r este o listă – și asta face toată diferența.",
- trap:"r[0] = ... modifică linia, r = ... nu",keep:"Modificarea liniilor unei matrice"}
+ trap:"Felierea nu produce eroare, chiar dacă depășește lista",keep:"Secvențe la capătul listei"}
 ];
 
 const LETTERS = ["a","b","c","d"];
