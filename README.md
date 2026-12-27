@@ -1,8 +1,8 @@
-# 🐍 Capcane Python – clasa a IX-a
+# 🪤 Capcane Python – clasa a IX-a
 
 16 exerciții pentru clasa a IX-a, fiecare construit în jurul unei capcane a limbajului Python, cu rezolvări explicate pe înțelesul elevilor.
 
-**Autor:** Prof. Elena Drăgan
+**Autoare:** Prof. Elena Drăgan · Versiunea 1.0 · decembrie 2026
 **Disciplina:** Informatică, clasa a IX-a (Python)
 
 ## Conținut
@@ -18,6 +18,6 @@ Toate răspunsurile au fost verificate prin rularea codului în Python 3.
 
 ## Licență
 
-[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ro) – puteți folosi și adapta resursa în scop necomercial, cu menționarea autorului și distribuire în aceleași condiții.
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ro) – puteți folosi și adapta resursa în scop necomercial, cu menționarea autoarei și distribuire în aceleași condiții.
 
-Fonturi: Nunito și JetBrains Mono (Google Fonts, SIL OFL 1.1).
+Fonturi: Nunito și JetBrains Mono (SIL OFL 1.1), incluse în index.html; textul licenței se află în OFL.txt.
